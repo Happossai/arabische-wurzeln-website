@@ -86,7 +86,7 @@
       <tbody id="vocabRows"></tbody>
     </table>
   </div>
-  <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte aus dem offenen QuranicWords-Datensatz. Wurzeln, Wortarten und Verbstammformen stammen aus der morphologischen Annotation des Quranic Arabic Corpus (QAC).</p>
+  <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte aus dem offenen QuranicWords-Datensatz. Wurzeln, Wortarten und Verbstammformen stammen aus der morphologischen Annotation des Quranic Arabic Corpus (QAC). <a href="https://github.com/rmrashahriar/QuranicWords/blob/main/dataset/words.csv" target="_blank" rel="noopener">Datensatz und Rangliste</a> · <a href="https://corpus.quran.com/morphologicalsearch.jsp" target="_blank" rel="noopener">Morphologisches Korpus</a>.</p>
 </section>
 
 </main>
@@ -296,6 +296,21 @@ const vocabulary = [
   [200,"نِساء","nisāʾ","Frauen","Noun (Ism)",59,"ن س و","—"]
 ];
 
+const posGerman = {
+ "verb":"Verb","noun":"Nomen","Proper noun":"Eigenname","Noun (Ism)":"Nomen",
+ "Active participle (Ism Fāʿil)":"Partizip Aktiv (Ism fāʿil)",
+ "Verbal noun (Maṣdar)":"Verbalnomen (Maṣdar)",
+ "Preposition (Ḥarf Jarr)":"Präposition","Conjunction (Ḥarf ʿAṭf)":"Konjunktion",
+ "Negative particle (Ḥarf Nafy)":"Negationspartikel","Accusative particle (Ḥarf Naṣb)":"Akkusativpartikel",
+ "Relative pronoun (Ism Mawṣūl)":"Relativpronomen","Pronoun (Ḍamīr)":"Pronomen",
+ "Demonstrative (Ism Ishārah)":"Demonstrativpronomen","Conditional particle (Ḥarf Sharṭ)":"Konditionalpartikel",
+ "Subordinating particle":"Subjunktion","Restriction particle (Ḥaṣr)":"Restriktionspartikel",
+ "Particle of certainty":"Bekräftigungspartikel","Time adverb (Ẓarf Zamān)":"Temporaladverb",
+ "Place adverb (Ẓarf Makān)":"Lokaladverb","Interrogative (Istifhām)":"Fragepartikel",
+ "Vocative (Nidāʾ)":"Anredepartikel","Resumption particle":"Wiederaufnahme-Partikel",
+ "Retraction particle (Iḍrāb)":"Korrekturpartikel","Exhortation particle":"Aufforderungspartikel",
+ "Location adverb":"Lokaladverb","Noun/Adjective":"Nomen/Adjektiv"
+};
 function renderVocabulary(filter=""){
  const body=document.getElementById("vocabRows"); if(!body)return;
  const q=filter.trim().toLocaleLowerCase();
@@ -303,7 +318,7 @@ function renderVocabulary(filter=""){
  body.replaceChildren();
  rows.forEach(v=>{
   const tr=document.createElement("tr");
-  [v[0],v[1],v[2],v[3],v[4],v[5].toLocaleString("de-DE"),v[6],v[7]].forEach((value,i)=>{
+  [v[0],v[1],v[2],v[3],posGerman[v[4]]||v[4],v[5].toLocaleString("de-DE"),v[6],v[7]].forEach((value,i)=>{
    const td=document.createElement("td");td.textContent=value;
    if(i===1){td.className="v-ar";td.lang="ar";td.dir="rtl"}
    if(i===6)td.className="v-root";
