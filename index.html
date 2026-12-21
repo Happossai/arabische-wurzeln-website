@@ -36,8 +36,10 @@
     @media(max-width:560px){.search-row{flex-direction:column}.search-row button{width:100%}.search-panel,.result-card{padding:18px}}
   
     .vocab-panel{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
-    .vocab-tools input{flex:1;min-width:220px}.vocab-count{color:var(--muted);font-size:.9rem;margin:8px 0}
+    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:#fff;padding:12px 0;border-bottom:1px solid var(--line)}
+    .vocab-tools input{flex:1;min-width:220px}.vocab-tools select{min-width:190px;padding:12px;border:1px solid #cbd6cc;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}.vocab-count{color:var(--muted);font-size:.9rem;margin:8px 0}
+    .load-more-wrap{text-align:center;padding:16px}.load-more-wrap button:disabled{opacity:.5;cursor:default}
+    .vocab-table th{top:68px}
     .vocab-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
     .vocab-table{width:100%;border-collapse:collapse;min-width:760px;font-size:.92rem}
     .vocab-table th,.vocab-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -75,6 +77,11 @@
   <p class="hint">Klassisches Arabisch anhand der Häufigkeit im Koran-Korpus · Einträge 1–300 · Paket 3 ergänzt</p>
   <div class="vocab-tools">
     <input id="vocabSearch" type="search" placeholder="Wort, Wurzel oder Bedeutung suchen…" aria-label="Wortschatz durchsuchen">
+    <select id="rootFilter" aria-label="Nach Wurzel filtern">
+      <option value="with" selected>Nur Wörter mit Wurzel</option>
+      <option value="without">Nur Wörter ohne Wurzel</option>
+      <option value="all">Alle Wörter</option>
+    </select>
   </div>
   <div class="vocab-count" id="vocabCount" aria-live="polite"></div>
   <div class="vocab-wrap">
@@ -83,6 +90,7 @@
       <tbody id="vocabRows"></tbody>
     </table>
   </div>
+  <div class="load-more-wrap"><button id="loadMore" type="button">Nächste 20 Einträge laden</button></div>
   <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte aus dem offenen QuranicWords-Datensatz. Wurzeln, Wortarten und Verbstammformen stammen aus der morphologischen Annotation des Quranic Arabic Corpus (QAC). <a href="https://github.com/rmrashahriar/QuranicWords/blob/main/dataset/words.csv" target="_blank" rel="noopener">Datensatz und Rangliste</a> · <a href="https://corpus.quran.com/morphologicalsearch.jsp" target="_blank" rel="noopener">Morphologisches Korpus</a>.</p>
 </section>
 <section class="root-explorer" id="rootExplorer" hidden aria-live="polite"></section>
@@ -456,12 +464,19 @@ function showRoot(root){
  });
  panel.append(grid);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function renderVocabulary(filter=""){
+let visibleVocabularyCount=20;
+function renderVocabulary(){
  const body=document.getElementById("vocabRows"); if(!body)return;
- const q=filter.trim().toLocaleLowerCase();
- const rows=vocabulary.filter(v=>v.slice(1).join(" ").toLocaleLowerCase().includes(q));
+ const q=document.getElementById("vocabSearch").value.trim().toLocaleLowerCase();
+ const rootMode=document.getElementById("rootFilter").value;
+ const rows=vocabulary.filter(v=>{
+  const hasRoot=v[6] && v[6]!=="—";
+  const matchesRoot=rootMode==="all"||(rootMode==="with"&&hasRoot)||(rootMode==="without"&&!hasRoot);
+  return matchesRoot && v.slice(1).join(" ").toLocaleLowerCase().includes(q);
+ });
+ const shown=rows.slice(0,visibleVocabularyCount);
  body.replaceChildren();
- rows.forEach(v=>{
+ shown.forEach(v=>{
   const tr=document.createElement("tr");
   [v[0],v[1],v[2],v[3],posGerman[v[4]]||v[4],v[5].toLocaleString("de-DE"),v[6],v[7]].forEach((value,i)=>{
    const td=document.createElement("td");
@@ -474,9 +489,14 @@ function renderVocabulary(filter=""){
   });
   body.append(tr);
  });
- document.getElementById("vocabCount").textContent=rows.length+" von "+vocabulary.length+" Wörtern angezeigt";
+ document.getElementById("vocabCount").textContent=shown.length+" von "+rows.length+" passenden Wörtern angezeigt · insgesamt "+vocabulary.length+" Einträge";
+ const more=document.getElementById("loadMore");
+ more.hidden=shown.length>=rows.length;
+ more.disabled=shown.length>=rows.length;
 }
-document.getElementById("vocabSearch").addEventListener("input",e=>renderVocabulary(e.target.value));
+document.getElementById("vocabSearch").addEventListener("input",()=>{visibleVocabularyCount=20;renderVocabulary();});
+document.getElementById("rootFilter").addEventListener("change",()=>{visibleVocabularyCount=20;renderVocabulary();});
+document.getElementById("loadMore").addEventListener("click",()=>{visibleVocabularyCount+=20;renderVocabulary();});
 renderVocabulary();
 
 </script>
