@@ -36,7 +36,7 @@
     @media(max-width:560px){.search-row{flex-direction:column}.search-row button{width:100%}.search-panel,.result-card{padding:18px}}
   
     .vocab-panel{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:#fff;padding:12px 0;border-bottom:1px solid var(--line)}
+    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-tools{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 40px));z-index:1000;background:#fff;padding:12px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 8px 24px #1a3b2718}
     .vocab-tools input{flex:1;min-width:220px}.vocab-tools select{min-width:190px;padding:12px;border:1px solid #cbd6cc;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}.vocab-count{color:var(--muted);font-size:.9rem;margin:8px 0}
     .load-more-wrap{text-align:center;padding:16px}.load-more-wrap button:disabled{opacity:.5;cursor:default}
     .vocab-table th{top:68px}
