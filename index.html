@@ -57,6 +57,7 @@
     .root-form .ar{display:block;font:2rem "Noto Naskh Arabic","Amiri",serif;margin:5px 0}
     .root-form .stem-meaning{font-size:.9rem;color:#425348;margin:5px 0 9px;line-height:1.45}
     .root-form small{color:var(--muted)}.root-form .form{display:inline-block}
+    .root-form .modeled-form{display:block;margin-top:5px;color:#52675a;font-size:.82rem}
     .root-status{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 8px;display:inline-block}
     .root-status.attested{color:#176b4a;background:#e4f2e8}.root-status.unattested{color:#805b20;background:#f8efd9}
     .vocab-table .v-root button{font-family:"Noto Naskh Arabic","Amiri",serif}
@@ -410,6 +411,17 @@ const posGerman = {
  "Location adverb":"Lokaladverb","Noun/Adjective":"Nomen/Adjektiv"
 };
 
+function makeStemPattern(root,form){
+ const radicals=root.split(" ");
+ if(radicals.length!==3)return "";
+ const templates={
+  I:"فَعَلَ",II:"فَعَّلَ",III:"فَاعَلَ",IV:"أَفْعَلَ",V:"تَفَعَّلَ",
+  VI:"تَفَاعَلَ",VII:"اِنْفَعَلَ",VIII:"اِفْتَعَلَ",IX:"اِفْعَلَّ",X:"اِسْتَفْعَلَ"
+ };
+ const pattern=templates[form];
+ if(!pattern)return "";
+ return pattern.replace(/ف/g,radicals[0]).replace(/ع/g,radicals[1]).replace(/ل/g,radicals[2]);
+}
 function showRoot(root){
  const panel=document.getElementById("rootExplorer");
  const data=rootVerbData[root]||{};
@@ -420,7 +432,7 @@ function showRoot(root){
  const head=document.createElement("div");head.className="root-head";
  const title=document.createElement("h3");title.textContent="Wurzel "+root+" · Verbstämme I–X";head.append(title);
  const close=document.createElement("button");close.className="root-close";close.textContent="Schließen";close.addEventListener("click",()=>{panel.hidden=true;});head.append(close);panel.append(head);
- const intro=document.createElement("p");intro.className="hint";intro.textContent="„Häufig belegt“ bedeutet hier mindestens 10 Vorkommen der zugeordneten Verb-Lemmata im Koran-Korpus; 1–9 Vorkommen gelten als selten belegt. „Nicht im Korpus belegt“ heißt nicht, dass die Form im klassischen Arabisch unmöglich ist. Die Einstufung beschreibt nur die Beleglage dieses Korpus.";panel.append(intro);
+ const intro=document.createElement("p");intro.className="hint";intro.textContent="Bei belegten Formen erscheinen die im Korpus gefundenen Verb-Lemmata. Wo kein Beleg vorliegt, zeigen wir eine regelmäßig gebildete Musterform. Diese schematischen Formen sind Lernmodelle: besonders bei schwachen, hamzierten oder assimilierenden Wurzeln kann die tatsächliche Form abweichen. Die Korpus-Einstufung beschreibt nur die Beleglage, nicht die grammatische Möglichkeit.";panel.append(intro);
  const grid=document.createElement("div");grid.className="root-grid";
  names.forEach(n=>{
   const item=data[n];const card=document.createElement("div");card.className="root-form";
@@ -429,11 +441,15 @@ function showRoot(root){
   const common=!!item && item.occ>=10;
   const status=document.createElement("span");status.className="root-status "+(item?(common?"attested":"unattested"):"unattested");
   status.textContent=item?(common?"Häufig belegt":"Selten belegt"):"Nicht im Korpus belegt";card.append(status);
-  if(item){
-   const ar=document.createElement("span");ar.className="ar";ar.lang="ar";ar.dir="rtl";ar.textContent=item.lemmas.join(" · ");card.append(ar);
-   const detail=document.createElement("small");detail.textContent=item.lemmas.length+" Verb-Lemma(s) · "+item.occ.toLocaleString("de-DE")+" Vorkommen";card.append(detail);
-  }else{
-   const detail=document.createElement("small");detail.textContent="In der verwendeten morphologischen Wortliste nicht als Verbform nachgewiesen.";card.append(detail);
+  const generated=makeStemPattern(root,n);
+  const ar=document.createElement("span");ar.className="ar";ar.lang="ar";ar.dir="rtl";
+  ar.textContent=item?item.lemmas.join(" · "):(generated||"—");card.append(ar);
+  const detail=document.createElement("small");
+  if(item) detail.textContent=item.lemmas.length+" Verb-Lemma(s) · "+item.occ.toLocaleString("de-DE")+" Korpusvorkommen";
+  else detail.textContent="Regelmäßige Musterbildung (nicht im Korpus belegt)";
+  card.append(detail);
+  if(item && generated && !item.lemmas.includes(generated)){
+   const modeled=document.createElement("small");modeled.className="modeled-form";modeled.textContent="Regelmäßiges Mustermodell: "+generated;card.append(modeled);
   }
   grid.append(card);
  });
