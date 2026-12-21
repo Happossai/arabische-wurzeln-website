@@ -58,6 +58,7 @@
     .root-form{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fcfdf9}
     .root-form .ar{display:block;font:2rem "Noto Naskh Arabic","Amiri",serif;margin:5px 0}
     .root-form .stem-meaning{font-size:.9rem;color:#425348;margin:5px 0 9px;line-height:1.45}
+    .root-form .stem-corpus-meaning{margin:0 0 10px;color:#245b43;font-size:.92rem;font-weight:600;line-height:1.45}
     .root-form small{color:var(--muted)}.root-form .form{display:inline-block}
     .root-form .modeled-form{display:block;margin-top:5px;color:#52675a;font-size:.82rem}
     .root-status{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 8px;display:inline-block}
@@ -1396,6 +1397,12 @@ function showRoot(root){
   const item=data[n];const card=document.createElement("div");card.className="root-form";
   const label=document.createElement("span");label.className="form";label.textContent="Stamm "+n;card.append(label);
   const meaning=document.createElement("p");meaning.className="stem-meaning";meaning.textContent=stemMeanings[n];card.append(meaning);
+  if(item){
+   const glosses=[...new Set(vocabulary.filter(row=>row[4]==="verb"&&row[6]===root&&row[7]==="Form "+n).map(row=>row[3]).filter(Boolean))];
+   const corpusMeaning=document.createElement("p");corpusMeaning.className="stem-corpus-meaning";
+   corpusMeaning.textContent=glosses.length?"Bedeutung im Korpus: "+glosses.join("; "):"Korpusbelegt; eine deutsche Einzelbedeutung ist in der Wortliste nicht hinterlegt.";
+   card.append(corpusMeaning);
+  }
   const common=!!item && item.occ>=10;
   const status=document.createElement("span");status.className="root-status "+(item?(common?"attested":"unattested"):"unattested");
   status.textContent=item?(common?"Häufig belegt":"Selten belegt"):"Nicht im Korpus belegt";card.append(status);
