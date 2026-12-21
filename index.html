@@ -1385,7 +1385,7 @@ function showRoot(root){
  const panel=document.getElementById("rootExplorer");
  const data=rootVerbData[root]||{};
  const names=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
- const stemMeanings={I:"Grundform: die Grundbedeutung des Verbs",II:"oft intensiviert, verstärkt oder faktitiv (jemanden/etwas etwas tun lassen)",III:"oft eine Handlung mit bzw. gegenüber jemandem; häufig reziprok",IV:"häufig faktitiv oder kausativ: bewirken, dass etwas geschieht",V:"oft reflexiv oder medial zu Form II",VI:"oft wechselseitige Handlung; häufig reziprok zu Form III",VII:"oft passivisch oder reflexiv-medial zu Form I",VIII:"oft reflexiv, medial oder eine Handlung für sich/zu eigen machen",IX:"häufig Zustands- oder Eigenschaftsänderung, besonders bei Farben und körperlichen Merkmalen",X:"oft suchen, erbitten oder als Eigenschaft/Zustand ansehen"};
+ const stemMeanings={I:"Grundform: bezeichnet die Grundhandlung oder einen Zustand; die konkrete Bedeutung hängt vom jeweiligen Verb ab.",II:"Häufig verstärkend, wiederholend oder faktitiv/kausativ: etwas intensiv tun oder jemanden etwas tun lassen.",III:"Häufig eine Handlung gegenüber, mit oder in Beziehung zu jemandem; teils wechselseitig.",IV:"Häufig kausativ oder faktitiv: etwas bewirken, herbeiführen oder jemanden etwas tun lassen.",V:"Häufig reflexiv oder medial zu Form II: die Handlung an sich selbst erfahren oder sich in einen Zustand versetzen.",VI:"Häufig wechselseitige oder gemeinschaftliche Handlung; oft eine Entsprechung zu Form III.",VII:"Häufig passivisch oder reflexiv-medial: etwas geschieht mit dem Subjekt oder das Subjekt gerät in einen Zustand.",VIII:"Häufig reflexiv, medial oder resultativ: eine Handlung selbst vollziehen, übernehmen oder in einen Zustand gelangen.",IX:"Vor allem Zustands- oder Eigenschaftsänderung, besonders bei Farben und körperlichen Merkmalen.",X:"Häufig suchen, erbitten oder etwas als Eigenschaft/Zustand ansehen bzw. behandeln."};
  panel.hidden=false;
  panel.innerHTML="";
  const head=document.createElement("div");head.className="root-head";
@@ -1396,7 +1396,7 @@ function showRoot(root){
  names.forEach(n=>{
   const item=data[n];const card=document.createElement("div");card.className="root-form";
   const label=document.createElement("span");label.className="form";label.textContent="Stamm "+n;card.append(label);
-  const meaning=document.createElement("p");meaning.className="stem-meaning";meaning.textContent=stemMeanings[n];card.append(meaning);
+  const meaning=document.createElement("p");meaning.className="stem-meaning";meaning.textContent="Allgemeine Stammfunktion (nicht aus dem Korpus abgeleitet): "+stemMeanings[n]+" Die Funktion ist eine Orientierung, keine feste Übersetzungsregel.";card.append(meaning);
   if(item){
    const glosses=[...new Set(vocabulary.filter(row=>row[4]==="verb"&&row[6]===root&&row[7]==="Form "+n).map(row=>row[3]).filter(Boolean))];
    const corpusMeaning=document.createElement("p");corpusMeaning.className="stem-corpus-meaning";
