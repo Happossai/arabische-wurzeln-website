@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arabische Wortwurzeln entdecken: Bedeutungen, Wortfamilien und Beispiele.">
+  <title>Arabische Wurzeln – Wörter verstehen</title>
+  <style>
+    :root{--ink:#18251f;--muted:#66736b;--paper:#f6f7f1;--card:#fff;--green:#176b4a;--line:#e4e9e1;--gold:#d5a84d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:#123d2e;color:#fff;padding:56px 22px 48px;text-align:center}
+    header .eyebrow{color:#d9c18c;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px 0}
+    header p{max-width:650px;margin:12px auto;color:#dbe8df}
+    main{max-width:1000px;margin:0 auto;padding:32px 20px 70px}
+    .search-panel{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #1a3b2710}
+    label{display:block;font-weight:650;margin-bottom:8px}
+    .search-row{display:flex;gap:10px}
+    input{min-width:0;flex:1;padding:14px 15px;border:1px solid #cbd6cc;border-radius:10px;font:inherit;outline-color:var(--green)}
+    button{border:0;border-radius:10px;background:var(--green);color:white;padding:13px 20px;font:inherit;font-weight:650;cursor:pointer}
+    button:hover{background:#10563b}.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+    .chip{background:#edf4ee;color:#20563e;padding:5px 10px;border-radius:99px;font-size:.88rem;cursor:pointer;border:1px solid #dce9df}
+    .hint{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+    #results{margin-top:24px}.result-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px}
+    .rootline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .root{font-size:2.7rem;line-height:1.3;color:var(--green);font-family:"Noto Naskh Arabic","Amiri",serif}
+    .root-meta{color:var(--muted);font-size:.9rem}.meaning{font-size:1.25rem;font-weight:700;margin:8px 0}
+    .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
+    .word{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fcfdf9}
+    .word .ar{font-size:1.65rem;display:block;font-family:"Noto Naskh Arabic","Amiri",serif}
+    .word strong{display:block}.word small{color:var(--muted)}
+    .section-title{font-size:1.05rem;margin:22px 0 8px}.note{font-size:.9rem;color:var(--muted);background:#f1f4ee;padding:12px 14px;border-radius:10px;margin-top:18px}
+    .empty{color:var(--muted);text-align:center;padding:30px;background:white;border-radius:14px;border:1px dashed #cbd6cc}
+    footer{text-align:center;color:var(--muted);font-size:.85rem;padding:25px}
+    @media(max-width:560px){.search-row{flex-direction:column}.search-row button{width:100%}.search-panel,.result-card{padding:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Sprache · Struktur · Bedeutung</div>
+  <h1>Arabische Wurzeln</h1>
+  <p>Entdecke, wie arabische Wörter miteinander verwandt sind. Suche ein Wort und lerne seine Wurzel, Grundbedeutung und Wortfamilie kennen.</p>
+</header>
+<main>
+  <section class="search-panel" aria-label="Wortsuche">
+    <label for="query">Arabisches Wort oder deutsche Bedeutung</label>
+    <div class="search-row">
+      <input id="query" type="search" placeholder="z. B. كتاب oder schreiben" autocomplete="off">
+      <button id="searchBtn" type="button">Suchen</button>
+    </div>
+    <div class="examples" aria-label="Beispielwörter">
+      <button class="chip" type="button" data-query="كتاب">كتاب · Buch</button>
+      <button class="chip" type="button" data-query="سلام">سلام · Frieden</button>
+      <button class="chip" type="button" data-query="علم">علم · Wissen</button>
+      <button class="chip" type="button" data-query="كتب">كتب · schreiben</button>
+    </div>
+    <p class="hint">Du kannst arabische Schrift oder deutsche Suchbegriffe eingeben.</p>
+  </section>
+  <section id="results" aria-live="polite">
+    <div class="empty">Wähle ein Beispiel oder gib ein Wort ein, um seine Wurzel zu entdecken.</div>
+  </section>
+</main>
+<footer>Arabische Wurzeln · Eine kleine Einführung in die arabische Wortbildung</footer>
+<script>
+const entries = [
+ {root:"ك ت ب",key:"كتب",translit:"k-t-b",meaning:"schreiben, schriftlich festhalten",words:[
+  ["كَتَبَ","kataba","er schrieb"],["كِتَاب","kitāb","Buch"],["كَاتِب","kātib","Schriftsteller / Schreiber"],["مَكْتَب","maktab","Büro / Schreibtisch"],["مَكْتَبَة","maktaba","Bibliothek / Buchhandlung"],["مَكْتُوب","maktūb","geschrieben; Schriftstück"]]},
+ {root:"س ل م",key:"سلم",translit:"s-l-m",meaning:"unversehrt sein, heil sein; Frieden und Sicherheit",words:[
+  ["سَلَام","salām","Frieden / Gruß"],["سَلِيم","salīm","gesund, unversehrt"],["إِسْلَام","islām","Islam (Hingabe)"],["مُسْلِم","muslim","Muslim; sich Hingebender"],["تَسْلِيم","taslīm","Übergabe / Begrüßung"]]},
+ {root:"ع ل م",key:"علم",translit:"ʿ-l-m",meaning:"wissen, erkennen; Kenntnis und Wissen",words:[
+  ["عِلْم","ʿilm","Wissen / Wissenschaft"],["عَالِم","ʿālim","Gelehrter / Wissender"],["مَعْلُومَة","maʿlūma","Information"],["تَعْلِيم","taʿlīm","Unterricht / Lehre"],["مُعَلِّم","muʿallim","Lehrer"]]},
+ {root:"ق ر أ",key:"قرأ",translit:"q-r-ʾ",meaning:"lesen, vortragen, rezitieren",words:[
+  ["قَرَأَ","qaraʾa","er las"],["قِرَاءَة","qirāʾa","Lesen"],["قَارِئ","qāriʾ","Leser / Rezitator"],["قُرْآن","qurʾān","Koran; Rezitation"]]},
+ {root:"ف ت ح",key:"فتح",translit:"f-t-ḥ",meaning:"öffnen, aufmachen; einen Zugang schaffen",words:[
+  ["فَتَحَ","fataḥa","er öffnete"],["مِفْتَاح","miftāḥ","Schlüssel"],["فَتْح","fatḥ","Öffnung / Eroberung"],["مَفْتُوح","maftūḥ","offen"]]},
+ {root:"د ر س",key:"درس",translit:"d-r-s",meaning:"lernen, studieren; sich mit etwas beschäftigen",words:[
+  ["دَرَسَ","darasa","er lernte / studierte"],["دَرْس","dars","Lektion / Unterrichtsstunde"],["مَدْرَسَة","madrasa","Schule"],["مُدَرِّس","mudarris","Lehrer"]]}
+];
+const normalize = s => s.toLocaleLowerCase("ar").replace(/[\u064B-\u065F\u0670ـ]/g,"").replace(/[أإآٱ]/g,"ا").trim();
+function show(entry){
+ const section=document.createElement("article");section.className="result-card";
+ const title=document.createElement("div");title.className="rootline";
+ const root=document.createElement("div");root.className="root";root.lang="ar";root.dir="rtl";root.textContent=entry.root;
+ const meta=document.createElement("div");meta.className="root-meta";meta.textContent="Dreikonsonantige Wurzel · "+entry.translit;
+ title.append(root,meta);section.append(title);
+ const meaning=document.createElement("p");meaning.className="meaning";meaning.textContent="Grundbedeutung: "+entry.meaning;section.append(meaning);
+ const heading=document.createElement("h2");heading.className="section-title";heading.textContent="Wörter aus dieser Wurzel";section.append(heading);
+ const words=document.createElement("div");words.className="words";
+ entry.words.forEach(([ar,latin,de])=>{const card=document.createElement("div");card.className="word";const a=document.createElement("span");a.className="ar";a.lang="ar";a.dir="rtl";a.textContent=ar;const b=document.createElement("strong");b.textContent=de;const c=document.createElement("small");c.textContent=latin;card.append(a,b,c);words.append(card)});
+ section.append(words);
+ const note=document.createElement("p");note.className="note";note.textContent="Hinweis: Die gemeinsame Wurzel zeigt einen Bedeutungszusammenhang, aber nicht jedes abgeleitete Wort lässt sich wörtlich aus der Grundbedeutung übersetzen. Bedeutungen hängen vom Kontext ab.";section.append(note);
+ document.getElementById("results").replaceChildren(section);
+}
+function search(value){
+ const q=normalize(value);const found=entries.filter(e=>normalize(e.root).replace(/\s/g,"")===q.replace(/\s/g,"")||normalize(e.key)===q||e.words.some(w=>normalize(w[0])===q||normalize(w[1])===q||w[2].toLocaleLowerCase("de").includes(q)));
+ const results=document.getElementById("results");
+ if(found.length){show(found[0]);return}
+ results.innerHTML='<div class="empty">Dazu ist in diesem Demo-Wörterverzeichnis noch kein Eintrag vorhanden. Probiere eines der Beispielwörter.</div>';
+}
+document.getElementById("searchBtn").addEventListener("click",()=>search(document.getElementById("query").value));
+document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")search(e.target.value)});
+document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("query").value=b.dataset.query;search(b.dataset.query)}));
+</script>
+</body>
+</html>
