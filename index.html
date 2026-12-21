@@ -164,7 +164,20 @@ function show(entry){
  document.getElementById("results").replaceChildren(section);
 }
 function search(value){
- const q=normalize(value);const found=entries.filter(e=>normalize(e.root).replace(/\s/g,"")===q.replace(/\s/g,"")||normalize(e.key)===q||e.translit.toLowerCase().includes(q)||e.meaning.toLocaleLowerCase("de").includes(q)||e.stems.some(s=>normalize(s[1])===q||s[2].toLowerCase()===q||s[4].toLocaleLowerCase("de").includes(q)||s[0]===q));
+ const q=normalize(value);
+ const compact=s=>normalize(s).replace(/\\s/g,"");
+ const found=entries.filter(e=>
+   compact(e.root)===compact(q) ||
+   compact(e.key)===compact(q) ||
+   e.translit.toLowerCase().includes(q.toLowerCase()) ||
+   e.meaning.toLocaleLowerCase("de").includes(q.toLocaleLowerCase("de")) ||
+   Object.entries(e.forms).some(([form,data])=>
+     form.toLowerCase()===q.toLowerCase() ||
+     normalize(data[0])===q ||
+     data[1].toLowerCase().includes(q.toLowerCase()) ||
+     data[2].toLocaleLowerCase("de").includes(q.toLocaleLowerCase("de"))
+   )
+ );
  const results=document.getElementById("results");
  if(found.length){show(found[0]);return}
  results.innerHTML='<div class="empty">Dazu ist in diesem Demo-Verzeichnis noch kein Eintrag vorhanden. Probiere eine der Beispielwurzeln.</div>';
