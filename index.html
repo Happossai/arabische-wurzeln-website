@@ -418,12 +418,14 @@ function showRoot(root){
  const head=document.createElement("div");head.className="root-head";
  const title=document.createElement("h3");title.textContent="Wurzel "+root+" · Verbstämme I–X";head.append(title);
  const close=document.createElement("button");close.className="root-close";close.textContent="Schließen";close.addEventListener("click",()=>{panel.hidden=true;});head.append(close);panel.append(head);
- const intro=document.createElement("p");intro.className="hint";intro.textContent="„Im Koran belegt“ bedeutet, dass das morphologische Korpus mindestens ein Verb dieser Stammform mit dieser Wurzel enthält. Das ist ein Beleg im Korpus, keine allgemeine Aussage über die Häufigkeit in allen Epochen oder Dialekten.";panel.append(intro);
+ const intro=document.createElement("p");intro.className="hint";intro.textContent="„Häufig belegt“ bedeutet hier mindestens 10 Vorkommen der zugeordneten Verb-Lemmata im Koran-Korpus; 1–9 Vorkommen gelten als selten belegt. „Nicht im Korpus belegt“ heißt nicht, dass die Form im klassischen Arabisch unmöglich ist. Die Einstufung beschreibt nur die Beleglage dieses Korpus.";panel.append(intro);
  const grid=document.createElement("div");grid.className="root-grid";
  names.forEach(n=>{
   const item=data[n];const card=document.createElement("div");card.className="root-form";
   const label=document.createElement("span");label.className="form";label.textContent="Stamm "+n;card.append(label);
-  const status=document.createElement("span");status.className="root-status "+(item?"attested":"unattested");status.textContent=item?"Im Koran belegt":"Im Korpus nicht belegt";card.append(status);
+  const common=!!item && item.occ>=10;
+  const status=document.createElement("span");status.className="root-status "+(item?(common?"attested":"unattested"):"unattested");
+  status.textContent=item?(common?"Häufig belegt":"Selten belegt"):"Nicht im Korpus belegt";card.append(status);
   if(item){
    const ar=document.createElement("span");ar.className="ar";ar.lang="ar";ar.dir="rtl";ar.textContent=item.lemmas.join(" · ");card.append(ar);
    const detail=document.createElement("small");detail.textContent=item.lemmas.length+" Verb-Lemma(s) · "+item.occ.toLocaleString("de-DE")+" Vorkommen";card.append(detail);
