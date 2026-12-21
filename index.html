@@ -74,8 +74,8 @@
   </section>
 
 <section class="vocab-panel" id="vocabulary">
-  <h2>Die 1.000 häufigsten Wörter – Paket 1 von 10</h2>
-  <p class="hint">Klassisches Arabisch anhand der Häufigkeit im Koran-Korpus · Einträge 1–100</p>
+  <h2>Die 1.000 häufigsten Wörter – Pakete 1 und 2 von 10</h2>
+  <p class="hint">Klassisches Arabisch anhand der Häufigkeit im Koran-Korpus · Einträge 1–200 · Paket 2 ergänzt</p>
   <div class="vocab-tools">
     <input id="vocabSearch" type="search" placeholder="Wort, Wurzel oder Bedeutung suchen…" aria-label="Wortschatz durchsuchen">
   </div>
@@ -86,7 +86,7 @@
       <tbody id="vocabRows"></tbody>
     </table>
   </div>
-  <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte; bei mehrdeutigen Lemmata zählt die in der zugrunde gelegten Liste ausgewiesene Verwendung.</p>
+  <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte aus dem offenen QuranicWords-Datensatz; dessen Wurzeln, Wortarten und Verbstammformen beruhen auf dem Quranic Arabic Corpus (QAC). Die Frequenz-Rangliste ist die Rangfolge dieses Datensatzes.</p>
 </section>
 
 </main>
@@ -195,6 +195,111 @@ const vocabulary = [
 [99,"لَنْ","lan","nicht (zukünftig)","Negationspartikel",104,"—","—"],
 [100,"عَلِيم","ʿalīm","allwissend, wissend","Adjektiv",101,"ع ل م","—"]
 ];
+
+const vocabularyNext = [
+  [101,"ٱتَّخَذَ","attakhadha","annehmen; zu etwas machen","verb",124,"أ خ ذ","Form VIII"],
+  [102,"عَبَدَ","ʿabada","dienen; anbeten","verb",122,"ع ب د","Form I"],
+  [103,"يَد","yad","Hand","Noun (Ism)",120,"ي د ي","—"],
+  [104,"مُبِين","mubīn","klar; deutlich","Active participle (Ism Fāʿil)",119,"ب ي ن","—"],
+  [105,"رَحِيم","raḥīm","barmherzig","Noun (Ism)",116,"ر ح م","—"],
+  [106,"دُنْيا","dunyā","diesseitig; das Diesseits","Noun (Ism)",115,"د ن و","—"],
+  [107,"رَحْمَة","raḥmah","Barmherzigkeit","Noun (Ism)",114,"ر ح م","—"],
+  [108,"ظَلَمَ","ẓalama","Unrecht tun","verb",110,"ظ ل م","Form I"],
+  [109,"عَظِيم","ʿaẓīm","gewaltig; groß","Noun (Ism)",107,"ع ظ م","—"],
+  [110,"لَنْ","lan","nicht (Zukunft)","Negative particle (Ḥarf Nafy)",106,"—","—"],
+  [111,"وَجَدَ","wajada","finden","verb",106,"و ج د","Form I"],
+  [112,"سَأَلَ","saʾala","fragen; bitten","verb",106,"س أ ل","Form I"],
+  [113,"أَجْر","ajr","Lohn; Belohnung","Noun (Ism)",105,"أ ج ر","—"],
+  [114,"عِلْم","ʿilm","Wissen","Noun (Ism)",105,"ع ل م","—"],
+  [115,"عَزِيز","ʿazīz","mächtig; ehrwürdig","Noun (Ism)",101,"ع ز ز","—"],
+  [116,"أَخْرَجَ","akhraja","herausbringen","verb",99,"خ ر ج","Form IV"],
+  [117,"حَكِيم","ḥakīm","weise","Noun (Ism)",97,"ح ك م","—"],
+  [118,"هَلْ","hal","ob?; hat …?","Interrogative (Istifhām)",93,"—","—"],
+  [119,"أَكَلَ","akala","essen","verb",93,"أ ك ل","Form I"],
+  [120,"دِين","dīn","Religion; Vergeltung","Noun (Ism)",92,"د ي ن","—"],
+  [121,"قَوْل","qawl","Wort; Aussage","Verbal noun (Maṣdar)",92,"ق و ل","—"],
+  [122,"غَفُور","ghafūr","allvergebend","Noun (Ism)",91,"غ ف ر","—"],
+  [123,"لَيْسَ","laysa","nicht sein","verb",89,"ل ي س","Form I"],
+  [124,"شَيْطان","shayṭān","Satan","Proper noun",88,"ش ط ن","—"],
+  [125,"مَثَل","mathal","Gleichnis; Beispiel","Noun (Ism)",88,"م ث ل","—"],
+  [126,"مَلَك","malak","Engel","Noun (Ism)",88,"م ل ك","—"],
+  [127,"فَعَلَ","faʿala","tun; machen","verb",88,"ف ع ل","Form I"],
+  [128,"نَظَرَ","naẓara","blicken; betrachten","verb",87,"ن ظ ر","Form I"],
+  [129,"نَحْنُ","naḥnu","wir","Pronoun (Ḍamīr)",86,"—","—"],
+  [130,"وَلِيّ","waliyy","Schutzherr; Verbündeter","Noun (Ism)",86,"و ل ي","—"],
+  [131,"مال","māl","Vermögen; Besitz","Noun (Ism)",86,"م و ل","—"],
+  [132,"هُدًى","hudanā","Rechtleitung","Noun (Ism)",85,"ه د ي","—"],
+  [133,"فَضْل","faḍl","Gunst; Gnade","Noun (Ism)",84,"ف ض ل","—"],
+  [134,"لَيْل","layl","Nacht","Noun (Ism)",84,"ل ي ل","—"],
+  [135,"ذَكَرَ","dhakara","erwähnen; gedenken","verb",84,"ذ ك ر","Form I"],
+  [136,"كَيْف","kayf","wie?","Noun (Ism)",83,"ك ي ف","—"],
+  [137,"صَلاة","ṣalāh","Gebet","Noun (Ism)",83,"ص ل و","—"],
+  [138,"قَتَلَ","qatala","töten","verb",83,"ق ت ل","Form I"],
+  [139,"خَافَ","khāfa","fürchten","verb",83,"خ و ف","Form I"],
+  [140,"أَوَّل","awwal","erster; früherer","Noun (Ism)",82,"أ و ل","—"],
+  [141,"أَنْتَ","anta","du","Pronoun (Ḍamīr)",81,"—","—"],
+  [142,"أَكْثَر","akthar","mehr; die meisten","Noun (Ism)",80,"ك ث ر","—"],
+  [143,"بُنَىّ","bunā","Söhne","Noun (Ism)",80,"ب ن ي","—"],
+  [144,"رَجَعَ","rajaʿa","zurückkehren","verb",79,"ر ج ع","Form I"],
+  [145,"أَصْحاب","aṣḥāb","Gefährten","Noun (Ism)",78,"ص ح ب","—"],
+  [146,"تَوَلَّىٰ","tawallā","sich abwenden","verb",78,"و ل ي","Form V"],
+  [147,"سَمِعَ","samiʿa","hören","verb",78,"س م ع","Form I"],
+  [148,"جَهَنَّم","jahannam","Hölle","Proper noun",77,"—","—"],
+  [149,"أَمَرَ","amara","befehlen","verb",77,"أ م ر","Form I"],
+  [150,"ذِكْر","dhikr","Gedenken; Erinnerung","Verbal noun (Maṣdar)",76,"ذ ك ر","—"],
+  [151,"زَوْج","zawj","Gattung; Paar","Noun (Ism)",76,"ز و ج","—"],
+  [152,"حَياة","ḥayāh","Leben","Noun (Ism)",76,"ح ي ي","—"],
+  [153,"دَخَلَ","dakhala","eintreten","verb",76,"د خ ل","Form I"],
+  [154,"مِثْل","mithl","Ähnliches; Gleiches","Noun (Ism)",75,"م ث ل","—"],
+  [155,"نَبِيّ","nabiyy","Prophet","Noun (Ism)",75,"ن ب أ","—"],
+  [156,"أَخ","akh","Bruder","Noun (Ism)",75,"أ خ و","—"],
+  [157,"لَوْلَا","lawlā","warum nicht?; wenn nicht","Exhortation particle",75,"—","—"],
+  [158,"فِرْعَوْن","firʿawn","Pharao","Proper noun",74,"—","—"],
+  [159,"صالِح","ṣāliḥ","rechtschaffen","Active participle (Ism Fāʿil)",74,"ص ل ح","—"],
+  [160,"أَحَد","aḥad","einer; jemand","Noun (Ism)",74,"أ ح د","—"],
+  [161,"خالِد","khālid","ewig bleibend","Active participle (Ism Fāʿil)",74,"خ ل د","—"],
+  [162,"عالَم","ʿālam","Welten","Noun (Ism)",73,"ع ل م","—"],
+  [163,"جَزَىٰ","jazā","belohnen; vergelten","verb",73,"ج ز ي","Form I"],
+  [164,"أَلِيم","alīm","schmerzhaft","Noun (Ism)",72,"أ ل م","—"],
+  [165,"وَجْه","wajh","Gesicht","Noun (Ism)",72,"و ج ه","—"],
+  [166,"أَوْحَىٰٓ","awḥā","offenbaren; eingeben","verb",72,"و ح ي","Form IV"],
+  [167,"أَطَاعَ","aṭāʿa","gehorchen","verb",72,"ط و ع","Form IV"],
+  [168,"بَيِّنَة","bayyinah","klarer Beweis","Noun (Ism)",71,"ب ي ن","—"],
+  [169,"عَمَل","ʿamal","Tat; Werk","Noun (Ism)",71,"ع م ل","—"],
+  [170,"إِنسان","insān","Mensch","Noun (Ism)",71,"أ ن س","—"],
+  [171,"أَلْقَىٰ","alqā","hinwerfen","verb",71,"ل ق ي","Form IV"],
+  [172,"أَشْرَكَ","ashraka","Beigesellung (Gott) zuschreiben","verb",71,"ش ر ك","Form IV"],
+  [173,"قَلِيل","qalīl","wenig; wenige","Noun (Ism)",70,"ق ل ل","—"],
+  [174,"قُرْءان","qurʾān","Koran","Proper noun",70,"ق ر أ","—"],
+  [175,"قِيامَة","qīmah","Auferstehung","Noun (Ism)",70,"ق و م","—"],
+  [176,"آخَر","ākhar","anderer","Noun (Ism)",70,"أ خ ر","—"],
+  [177,"وَعَدَ","waʿada","versprechen","verb",70,"و ع د","Form I"],
+  [178,"إِبْراهِيم","ibrāhīm","Abraham","Proper noun",69,"—","—"],
+  [179,"أَنَا","anā","ich","Pronoun (Ḍamīr)",68,"—","—"],
+  [180,"أَنفَقَ","anfaqa","ausgeben; spenden","verb",68,"ن ف ق","Form IV"],
+  [181,"يَمِين","yamīn","rechte Seite; Eid","Noun (Ism)",65,"ي م ن","—"],
+  [182,"بَيْت","bayt","Haus","Noun (Ism)",65,"ب ي ت","—"],
+  [183,"غَفَرَ","ghafara","vergeben","verb",65,"غ ف ر","Form I"],
+  [184,"أُمَّة","ummah","Gemeinschaft; Volk","Noun (Ism)",64,"أ م م","—"],
+  [185,"آباء","ābāʾ","Väter","Noun (Ism)",64,"أ ب و","—"],
+  [186,"أَضَلَّ","aḍalla","irreleiten","verb",64,"ض ل ل","Form IV"],
+  [187,"أَصَابَ","aṣāba","treffen; widerfahren","verb",64,"ص و ب","Form IV"],
+  [188,"أَحْبَبْ","aḥbab","lieben","verb",64,"ح ب ب","Form IV"],
+  [189,"هِيَ","hiya","sie","Pronoun (Ḍamīr)",63,"—","—"],
+  [190,"كَثِير","kathīr","viel; zahlreich","Noun (Ism)",63,"ك ث ر","—"],
+  [191,"ماء","māʾ","Wasser","Noun (Ism)",63,"م و ه","—"],
+  [192,"ابْن","abn","Sohn","Noun (Ism)",63,"ب ن ي","—"],
+  [193,"تَابَ","tāba","bereuen; umkehren","verb",63,"ت و ب","Form I"],
+  [194,"صالِحَة","ṣāliḥah","rechtschaffene (Taten)","Active participle (Ism Fāʿil)",62,"ص ل ح","—"],
+  [195,"نَزَّلَ","nazzala","schrittweise herabsenden","verb",62,"ن ز ل","Form II"],
+  [196,"كَسَبَ","kasaba","erwerben; verdienen","verb",62,"ك س ب","Form I"],
+  [197,"تَلَىٰ","talā","vortragen; rezitieren","verb",61,"ت ل و","Form I"],
+  [198,"رَزَقَ","razaqa","versorgen","verb",61,"ر ز ق","Form I"],
+  [199,"صادِق","ṣādiq","wahrhaftig","Active participle (Ism Fāʿil)",59,"ص د ق","—"],
+  [200,"نِساء","nisāʾ","Frauen","Noun (Ism)",59,"ن س و","—"]
+];
+vocabulary.push(...vocabularyNext);
+
 function renderVocabulary(filter=""){
  const body=document.getElementById("vocabRows"); if(!body)return;
  const q=filter.trim().toLocaleLowerCase();
