@@ -46,6 +46,19 @@
     .vocab-table .v-root{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.15rem;white-space:nowrap}
     .vocab-note{background:#f1f4ee;padding:12px 14px;border-radius:10px;color:var(--muted);font-size:.88rem;margin-top:14px}
 
+
+    .root-explorer{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+    .root-button{border:0;background:#eaf3ec;color:#176b4a;padding:5px 10px;border-radius:8px;font:inherit;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.2rem;cursor:pointer}
+    .root-button:hover{background:#d7eadc}.root-button:focus-visible{outline:3px solid #d5a84d;outline-offset:2px}
+    .root-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .root-head h3{margin:0}.root-close{background:#edf1ed;color:#26382d;padding:8px 12px}
+    .root-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:16px}
+    .root-form{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fcfdf9}
+    .root-form .ar{display:block;font:2rem "Noto Naskh Arabic","Amiri",serif;margin:5px 0}
+    .root-form small{color:var(--muted)}.root-form .form{display:inline-block}
+    .root-status{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 8px;display:inline-block}
+    .root-status.attested{color:#176b4a;background:#e4f2e8}.root-status.unattested{color:#805b20;background:#f8efd9}
+    .vocab-table .v-root button{font-family:"Noto Naskh Arabic","Amiri",serif}
   </style>
 </head>
 <body>
@@ -55,24 +68,6 @@
   <p>Entdecke, wie aus einer arabischen Wurzel verschiedene Verbstämme entstehen. Suche eine Wurzel oder Verbform und lerne Muster und Bedeutungen kennen.</p>
 </header>
 <main>
-  <section class="search-panel" aria-label="Suche nach Wurzel oder Verbstamm">
-    <label for="query">Arabische Wurzel, Verbform oder deutsche Bedeutung</label>
-    <div class="search-row">
-      <input id="query" type="search" placeholder="z. B. كتب oder schreiben" autocomplete="off">
-      <button id="searchBtn" type="button">Suchen</button>
-    </div>
-    <div class="examples" aria-label="Beispielwurzeln">
-      <button class="chip" type="button" data-query="كتب">كتب · schreiben</button>
-      <button class="chip" type="button" data-query="سلم">سلم · heil sein</button>
-      <button class="chip" type="button" data-query="علم">علم · wissen</button>
-      <button class="chip" type="button" data-query="فتح">فتح · öffnen</button>
-    </div>
-    <p class="hint">Du kannst die drei Radikale, eine arabische Verbform oder eine deutsche Bedeutungsangabe eingeben.</p>
-  </section>
-  <section id="results" aria-live="polite">
-    <div class="empty">Wähle eine Beispielwurzel oder gib einen Suchbegriff ein.</div>
-  </section>
-
 <section class="vocab-panel" id="vocabulary">
   <h2>Die 1.000 häufigsten Wörter – Pakete 1 und 2 von 10</h2>
   <p class="hint">Klassisches Arabisch anhand der Häufigkeit im Koran-Korpus · Einträge 1–200 · Paket 2 ergänzt</p>
@@ -88,6 +83,7 @@
   </div>
   <p class="vocab-note">„—“ bedeutet: keine dreiradikalige Wurzel bzw. kein Verbstamm (z. B. bei Präpositionen, Pronomen und Partikeln). Bei Verben bezeichnet I–X die abgeleitete arabische Verbstammform. Häufigkeiten sind Korpuswerte aus dem offenen QuranicWords-Datensatz. Wurzeln, Wortarten und Verbstammformen stammen aus der morphologischen Annotation des Quranic Arabic Corpus (QAC). <a href="https://github.com/rmrashahriar/QuranicWords/blob/main/dataset/words.csv" target="_blank" rel="noopener">Datensatz und Rangliste</a> · <a href="https://corpus.quran.com/morphologicalsearch.jsp" target="_blank" rel="noopener">Morphologisches Korpus</a>.</p>
 </section>
+<section class="root-explorer" id="rootExplorer" hidden aria-live="polite"></section>
 
 </main>
 <footer>Arabische Wurzeln · Eine Einführung in die arabischen Verbstämme</footer>
@@ -293,9 +289,110 @@ const vocabulary = [
   [197,"تَلَىٰ","talā","vortragen; rezitieren","verb",61,"ت ل و","Form I"],
   [198,"رَزَقَ","razaqa","versorgen","verb",61,"ر ز ق","Form I"],
   [199,"صادِق","ṣādiq","wahrhaftig","Active participle (Ism Fāʿil)",59,"ص د ق","—"],
-  [200,"نِساء","nisāʾ","Frauen","Noun (Ism)",59,"ن س و","—"]
+  [200,"نِساء","nisāʾ","Frauen","Noun (Ism)",59,"ن س و","—"],
+  [201,"نَصَرَ","naṣara","helfen; beistehen","verb",59,"ن ص ر","Form I"],
+  [202,"قَضَىٰ","qaḍā","entscheiden; bestimmen","verb",59,"ق ض ي","Form I"],
+  [203,"نَذِير","nadhīr","Warner","Noun (Ism)",58,"ن ذ ر","—"],
+  [204,"سَيِّئَة","sayyiʾah","schlechte Tat; Übel","Noun (Ism)",58,"س و أ","—"],
+  [205,"صَبَرَ","ṣabara","geduldig sein","verb",58,"ص ب ر","Form I"],
+  [206,"قَرْيَة","qaryah","Stadt; Ortschaft","Noun (Ism)",57,"ق ر ي","—"],
+  [207,"رَحْمٰن","raḥmān","der Allerbarmer","Noun (Ism)",57,"ر ح م","—"],
+  [208,"عَيْن","ʿayn","Auge; Quelle","Noun (Ism)",57,"ع ي ن","—"],
+  [209,"نَهار","nahār","Tag (Tageszeit)","Noun (Ism)",57,"ن ه ر","—"],
+  [210,"جَرَيْ","jaray","fließen; dahingleiten","verb",57,"ج ر ي","Form I"],
+  [211,"شَدِيد","shadīd","stark; heftig","Noun (Ism)",56,"ش د د","—"],
+  [212,"شَهِيد","shahīd","Zeuge","Noun (Ism)",56,"ش ه د","—"],
+  [213,"وَلَد","walad","Kind; Nachkomme","Noun (Ism)",56,"و ل د","—"],
+  [214,"مَسَّ","massa","berühren; treffen","verb",56,"م س س","Form I"],
+  [215,"رِزْق","rizq","Versorgung; Lebensunterhalt","Noun (Ism)",55,"ر ز ق","—"],
+  [216,"ضَرَبَ","ḍaraba","prägen; anführen; schlagen","verb",55,"ض ر ب","Form I"],
+  [217,"نَهَر","nahar","Fluss","Noun (Ism)",54,"ن ه ر","—"],
+  [218,"أَقَامَ","aqāma","aufrecht erhalten; errichten","verb",54,"ق و م","Form IV"],
+  [219,"قَٰتَلَ","qātala","kämpfen","verb",54,"ق ت ل","Form III"],
+  [220,"جَمِيع","jamīʿ","gesamt; alle","Noun (Ism)",53,"ج م ع","—"],
+  [221,"خَرَجَ","kharaja","hinausgehen","verb",53,"خ ر ج","Form I"],
+  [222,"ضَلَّ","ḍalla","irregehen; verloren sein","verb",53,"ض ل ل","Form I"],
+  [223,"خَلْق","khalq","Schöpfung","Noun (Ism)",52,"خ ل ق","—"],
+  [224,"أَجَل","ajal","Frist; festgesetzter Zeitpunkt","Noun (Ism)",52,"أ ج ل","—"],
+  [225,"مُجْرِم","mujrim","Übeltäter","Active participle (Ism Fāʿil)",52,"ج ر م","—"],
+  [226,"بَعَثَ","baʿatha","auferwecken; entsenden","verb",52,"ب ع ث","Form I"],
+  [227,"تَحْت","taḥt","unterhalb; unter","Noun (Ism)",51,"ت ح ت","—"],
+  [228,"بَصِير","baṣīr","sehend; kundig","Noun (Ism)",51,"ب ص ر","—"],
+  [229,"تَذَكَّرَ","tadhakkara","sich erinnern; ermahnt werden","verb",51,"ذ ك ر","Form V"],
+  [230,"أَحْيَا","aḥyā","beleben","verb",51,"ح ي ي","Form IV"],
+  [231,"أَهْلَكَ","ahlaka","vernichten","verb",51,"ه ل ك","Form IV"],
+  [232,"سُوء","sūʾ","Übel; Schlechtes","Noun (Ism)",50,"س و أ","—"],
+  [233,"مَوْت","mawt","Tod","Noun (Ism)",50,"م و ت","—"],
+  [234,"عَدُوّ","ʿaduww","Feind","Noun (Ism)",50,"ع د و","—"],
+  [235,"نِعْمَة","niʿmah","Gunst; Wohltat","Noun (Ism)",50,"ن ع م","—"],
+  [236,"ٱفْتَرَىٰ","aftarā","erdichten; erfinden","verb",50,"ف ر ي","Form VIII"],
+  [237,"مُتَّقي","muttaqy","Gottesfürchtiger","Active participle (Ism Fāʿil)",49,"و ق ي","—"],
+  [238,"أَعْلَم","aʿlam","wissender; am wissendsten","Noun (Ism)",49,"ع ل م","—"],
+  [239,"وَعْد","waʿd","Versprechen","Noun (Ism)",49,"و ع د","—"],
+  [240,"غَيْب","ghayb","das Verborgene","Noun (Ism)",49,"غ ي ب","—"],
+  [241,"زَادَ","zāda","zunehmen","verb",49,"ز ي د","Form I"],
+  [242,"عَقَلُ","ʿaqalu","vernünftig begreifen","verb",49,"ع ق ل","Form I"],
+  [243,"كَتَبَ","kataba","schreiben; vorschreiben","verb",49,"ك ت ب","Form I"],
+  [244,"بَصَر","baṣar","Sehkraft; Blick","Noun (Ism)",48,"ب ص ر","—"],
+  [245,"مُلْك","mulk","Herrschaft; Königreich","Noun (Ism)",48,"م ل ك","—"],
+  [246,"ساعَة","sāʿah","Stunde","Noun (Ism)",48,"س و ع","—"],
+  [247,"دار","dār","Haus; Wohnstätte","Noun (Ism)",48,"د و ر","—"],
+  [248,"سَمِيع","samīʿ","allhörend","Noun (Ism)",47,"س م ع","—"],
+  [249,"ظَنَّ","ẓanna","vermuten; meinen","verb",47,"ظ ن ن","Form I"],
+  [250,"أَب","ab","Vater","Noun (Ism)",46,"أ ب و","—"],
+  [251,"نَبَّأَ","nabbaʾa","mitteilen; benachrichtigen","verb",46,"ن ب أ","Form II"],
+  [252,"شَكَرَ","shakara","danken","verb",46,"ش ك ر","Form I"],
+  [253,"خَبِير","khabīr","kundig; erfahren","Noun (Ism)",45,"خ ب ر","—"],
+  [254,"إِيمان","īmān","Glaube","Verbal noun (Maṣdar)",45,"أ م ن","—"],
+  [255,"قَدِير","qadīr","allmächtig","Noun (Ism)",45,"ق د ر","—"],
+  [256,"صِراط","ṣirāṭ","Weg","Noun (Ism)",45,"ص ر ط","—"],
+  [257,"يَذَرَ","yadhara","zurücklassen","verb",45,"و ذ ر","Form I"],
+  [258,"حَكَمَ","ḥakama","richten; urteilen","verb",45,"ح ك م","Form I"],
+  [259,"صَدْر","ṣadr","Brust","Noun (Ism)",44,"ص د ر","—"],
+  [260,"مُشْرِك","mushrik","Beigeseller; Polytheist","Active participle (Ism Fāʿil)",44,"ش ر ك","—"],
+  [261,"نَادَىٰ","nādā","rufen","verb",44,"ن د ي","Form III"],
+  [262,"مَلَكَتْ","malakat","besitzen","verb",44,"م ل ك","Form I"],
+  [263,"شَهِدَ","shahida","bezeugen","verb",44,"ش ه د","Form I"],
+  [264,"حَسِبَ","ḥasiba","meinen; vermuten","verb",44,"ح س ب","Form I"],
+  [265,"أَنذَرَ","andhara","warnen","verb",44,"ن ذ ر","Form IV"],
+  [266,"إِسْرائِيل","isrāʾīl","Israel","Proper noun",43,"—","—"],
+  [267,"حَمْد","ḥamd","Lob","Noun (Ism)",43,"ح م د","—"],
+  [268,"نُوح","nūḥ","Noah","Proper noun",43,"—","—"],
+  [269,"نُور","nūr","Licht","Noun (Ism)",43,"ن و ر","—"],
+  [270,"جَزاء","jazāʾ","Vergeltung; Lohn","Noun (Ism)",42,"ج ز ي","—"],
+  [271,"سَلام","salām","Frieden; Gruß","Noun (Ism)",42,"س ل م","—"],
+  [272,"كَلِمَة","kalimah","Wort","Noun (Ism)",42,"ك ل م","—"],
+  [273,"سَوْفَ","sawfa","bald; künftig","Future particle",42,"—","—"],
+  [274,"أُدْخِلَ","udkhila","hineinführen","verb",42,"د خ ل","Form IV"],
+  [275,"ٱسْتَطَاعَ","astaṭāʿa","imstande sein","verb",42,"ط و ع","Form X"],
+  [276,"سَبَّحَ","sabbaḥa","preisen","verb",42,"س ب ح","Form II"],
+  [277,"فَوْق","fawq","oberhalb","Noun (Ism)",41,"ف و ق","—"],
+  [278,"بَحْر","baḥr","Meer","Noun (Ism)",41,"ب ح ر","—"],
+  [279,"سُبْحان","subḥān","Preis; Lobpreis","Noun (Ism)",41,"س ب ح","—"],
+  [280,"حَمَلَ","ḥamala","tragen","verb",41,"ح م ل","Form I"],
+  [281,"عَلَّمَ","ʿallama","lehren","verb",41,"ع ل م","Form II"],
+  [282,"عَذَّبَ","ʿadhdhaba","bestrafen","verb",41,"ع ذ ب","Form II"],
+  [283,"شَرِيك","sharīk","Teilhaber","Noun (Ism)",40,"ش ر ك","—"],
+  [284,"كَبِير","kabīr","groß","Noun (Ism)",40,"ك ب ر","—"],
+  [285,"وَيْل","wayl","Wehe!","Noun (Ism)",40,"—","—"],
+  [286,"كَأَنَّ","kaʾanna","als ob","Accusative particle (Ḥarf Naṣb)",40,"—","—"],
+  [287,"تَوَكَّلْ","tawakkal","sich anvertrauen","verb",40,"و ك ل","Form V"],
+  [288,"تَرَكَ","taraka","verlassen; zurücklassen","verb",40,"ت ر ك","Form I"],
+  [289,"أَرَيْ","aray","zeigen","verb",40,"ر أ ي","Form IV"],
+  [290,"ٱهْتَدَىٰ","ahtadā","rechtgeleitet werden","verb",40,"ه د ي","Form VIII"],
+  [291,"خَشِىَ","khashiā","sich fürchten","verb",40,"خ ش ي","Form I"],
+  [292,"بِئْسَ","biʾsa","schlecht sein","verb",40,"ب أ س","Form I"],
+  [293,"بَلَغَ","balagha","erreichen","verb",40,"ب ل غ","Form I"],
+  [294,"ٱسْتَغْفَرَ","astaghfara","um Vergebung bitten","verb",40,"غ ف ر","Form X"],
+  [295,"ٱسْتَكْبَرَ","astakbara","sich überheblich zeigen","verb",40,"ك ب ر","Form X"],
+  [296,"اسْم","asm","Name","Noun (Ism)",39,"س م و","—"],
+  [297,"جَبَل","jabal","Berg","Noun (Ism)",39,"ج ب ل","—"],
+  [298,"حِساب","ḥisāb","Abrechnung","Verbal noun (Maṣdar)",39,"ح س ب","—"],
+  [299,"مُسْلِم","muslim","Gottergebener","Active participle (Ism Fāʿil)",39,"س ل م","—"],
+  [300,"أَلَا","alā","Wahrlich!; Achtung!","Attention particle (Tanbīh)",39,"—","—"]
 ];
 
+const rootVerbData = {"ق و ل":{"I":{"lemmas":["قَالَ"],"occ":1618},"V":{"lemmas":["تَقَوَّلَ"],"occ":2}},"ك و ن":{"I":{"lemmas":["كَانَ"],"occ":1358}},"أ م ن":{"IV":{"lemmas":["ءَامَنَ"],"occ":537},"I":{"lemmas":["أَمِنَ"],"occ":20},"VIII":{"lemmas":["اؤْتُمِنَ"],"occ":1}},"ع ل م":{"I":{"lemmas":["عَلِمَ"],"occ":382},"II":{"lemmas":["عَلَّمَ"],"occ":41},"V":{"lemmas":["يَتَعَلَّمُ"],"occ":2}},"ج ع ل":{"I":{"lemmas":["جَعَلَ"],"occ":340}},"ك ف ر":{"I":{"lemmas":["كَفَرَ"],"occ":289},"II":{"lemmas":["كَفَّرَ"],"occ":14},"IV":{"lemmas":["أَكْفَرَ"],"occ":1}},"ج ي أ":{"I":{"lemmas":["جَآءَ"],"occ":278}},"ع م ل":{"I":{"lemmas":["عَمِلَ"],"occ":276}},"أ ت ي":{"IV":{"lemmas":["ءَاتَىٰ"],"occ":271},"I":{"lemmas":["أَتَىٰ"],"occ":264}},"ر أ ي":{"I":{"lemmas":["رَءَا"],"occ":271},"IV":{"lemmas":["أَرَيْ"],"occ":40},"VI":{"lemmas":["تَراءَتِ"],"occ":2},"III":{"lemmas":["يُراءُ"],"occ":2}},"ش ي أ":{"I":{"lemmas":["شَآءَ"],"occ":236}},"خ ل ق":{"I":{"lemmas":["خَلَقَ"],"occ":184}},"ن ز ل":{"IV":{"lemmas":["أَنزَلَ"],"occ":183},"II":{"lemmas":["نَزَّلَ"],"occ":62},"V":{"lemmas":["تَنَزَّلَتْ"],"occ":7},"I":{"lemmas":["نَزَلَ"],"occ":6}},"ك ذ ب":{"II":{"lemmas":["كَذَّبَ"],"occ":176},"I":{"lemmas":["كَذَبَ"],"occ":11}},"د ع و":{"I":{"lemmas":["دَعَا"],"occ":170},"VIII":{"lemmas":["يَدَّعُ"],"occ":3}},"و ق ي":{"VIII":{"lemmas":["ٱتَّقَىٰ"],"occ":166},"I":{"lemmas":["وَقَىٰ"],"occ":16}},"ه د ي":{"I":{"lemmas":["هَدَىٰ"],"occ":144},"VIII":{"lemmas":["ٱهْتَدَىٰ"],"occ":40}},"ر و د":{"IV":{"lemmas":["أَرَادَ"],"occ":139},"III":{"lemmas":["راوَدُ"],"occ":8}},"ت ب ع":{"VIII":{"lemmas":["ٱتَّبَعَ"],"occ":136},"IV":{"lemmas":["أَتْبَعَ"],"occ":15},"I":{"lemmas":["تَبِعَ"],"occ":9}},"ر س ل":{"IV":{"lemmas":["أَرْسَلَ"],"occ":130}},"أ خ ذ":{"I":{"lemmas":["أَخَذَ"],"occ":127},"VIII":{"lemmas":["ٱتَّخَذَ"],"occ":124},"III":{"lemmas":["يُؤاخِذُ"],"occ":9}},"ع ب د":{"I":{"lemmas":["عَبَدَ"],"occ":122},"II":{"lemmas":["عَبَّد"],"occ":1}},"ظ ل م":{"I":{"lemmas":["ظَلَمَ"],"occ":110},"IV":{"lemmas":["أَظْلَمَ"],"occ":1}},"و ج د":{"I":{"lemmas":["وَجَدَ"],"occ":106}},"س أ ل":{"I":{"lemmas":["سَأَلَ"],"occ":106},"VI":{"lemmas":["يَتَساءَلُ"],"occ":9}},"خ ر ج":{"IV":{"lemmas":["أَخْرَجَ"],"occ":99},"I":{"lemmas":["خَرَجَ"],"occ":53},"X":{"lemmas":["ٱسْتَخْرَجَ"],"occ":4}},"أ ك ل":{"I":{"lemmas":["أَكَلَ"],"occ":93}},"ل ي س":{"I":{"lemmas":["لَيْسَ"],"occ":89}},"ف ع ل":{"I":{"lemmas":["فَعَلَ"],"occ":88}},"ن ظ ر":{"I":{"lemmas":["نَظَرَ"],"occ":87},"IV":{"lemmas":["يُنظَرُ"],"occ":12},"VIII":{"lemmas":["يَنتَظِرُ"],"occ":8}},"ذ ك ر":{"I":{"lemmas":["ذَكَرَ"],"occ":84},"V":{"lemmas":["تَذَكَّرَ"],"occ":51},"II":{"lemmas":["ذُكِّرَ"],"occ":18},"VIII":{"lemmas":["ٱدَّكَرَ"],"occ":1}},"ق ت ل":{"I":{"lemmas":["قَتَلَ"],"occ":83},"III":{"lemmas":["قَٰتَلَ"],"occ":54},"VIII":{"lemmas":["ٱقْتَتَلَ"],"occ":4},"II":{"lemmas":["قُتِّلُ"],"occ":4}},"خ و ف":{"I":{"lemmas":["خَافَ"],"occ":83},"II":{"lemmas":["يُخَوِّفُ"],"occ":4}},"ر ج ع":{"I":{"lemmas":["رَجَعَ"],"occ":79}},"و ل ي":{"V":{"lemmas":["تَوَلَّىٰ"],"occ":78},"II":{"lemmas":["وَلَّىٰ"],"occ":30}},"س م ع":{"I":{"lemmas":["سَمِعَ"],"occ":78},"VIII":{"lemmas":["ٱسْتَمَعَ"],"occ":16},"IV":{"lemmas":["أَسْمَعَ"],"occ":13}},"أ م ر":{"I":{"lemmas":["أَمَرَ"],"occ":77},"VIII":{"lemmas":["يَأْتَمِرُ"],"occ":2}},"د خ ل":{"I":{"lemmas":["دَخَلَ"],"occ":76},"IV":{"lemmas":["أُدْخِلَ"],"occ":42}},"ج ز ي":{"I":{"lemmas":["جَزَىٰ"],"occ":73}},"و ح ي":{"IV":{"lemmas":["أَوْحَىٰٓ"],"occ":72}},"ط و ع":{"IV":{"lemmas":["أَطَاعَ"],"occ":72},"X":{"lemmas":["ٱسْتَطَاعَ"],"occ":42},"I":{"lemmas":["يُطاعُ"],"occ":2},"V":{"lemmas":["تَطَوَّعَ"],"occ":2},"II":{"lemmas":["طَوَّعَتْ"],"occ":1}},"ل ق ي":{"IV":{"lemmas":["أَلْقَىٰ"],"occ":71},"I":{"lemmas":["لَقُ"],"occ":14},"VIII":{"lemmas":["ٱلْتَقَى"],"occ":7},"II":{"lemmas":["لَقَّىٰ"],"occ":6},"V":{"lemmas":["تَلَقَّىٰٓ"],"occ":4},"III":{"lemmas":["يُلاقُ"],"occ":3}},"ش ر ك":{"IV":{"lemmas":["أَشْرَكَ"],"occ":71}},"و ع د":{"I":{"lemmas":["وَعَدَ"],"occ":70},"III":{"lemmas":["واعَدْ"],"occ":4},"IV":{"lemmas":["تُوعِدُ"],"occ":1}},"ن ف ق":{"IV":{"lemmas":["أَنفَقَ"],"occ":68},"III":{"lemmas":["نافَقُ"],"occ":2}},"غ ف ر":{"I":{"lemmas":["غَفَرَ"],"occ":65},"X":{"lemmas":["ٱسْتَغْفَرَ"],"occ":40}},"ض ل ل":{"IV":{"lemmas":["أَضَلَّ"],"occ":64},"I":{"lemmas":["ضَلَّ"],"occ":53}},"ص و ب":{"IV":{"lemmas":["أَصَابَ"],"occ":64}},"ح ب ب":{"IV":{"lemmas":["أَحْبَبْ"],"occ":64},"X":{"lemmas":["اسْتَحَبُّ"],"occ":4},"II":{"lemmas":["حَبَّبَ"],"occ":1}},"ت و ب":{"I":{"lemmas":["تَابَ"],"occ":63}},"ك س ب":{"I":{"lemmas":["كَسَبَ"],"occ":62},"VIII":{"lemmas":["ٱكْتَسَبَ"],"occ":5}},"ت ل و":{"I":{"lemmas":["تَلَىٰ"],"occ":61}},"ر ز ق":{"I":{"lemmas":["رَزَقَ"],"occ":61}},"ن ص ر":{"I":{"lemmas":["نَصَرَ"],"occ":59},"VIII":{"lemmas":["ٱنتَصَرَ"],"occ":7}},"ق ض ي":{"I":{"lemmas":["قَضَىٰ"],"occ":59}},"ص ب ر":{"I":{"lemmas":["صَبَرَ"],"occ":58},"VIII":{"lemmas":["اصْطَبِرْ"],"occ":3},"III":{"lemmas":["صابِرُ"],"occ":1}},"ج ر ي":{"I":{"lemmas":["جَرَيْ"],"occ":57}},"م س س":{"I":{"lemmas":["مَسَّ"],"occ":56}},"ض ر ب":{"I":{"lemmas":["ضَرَبَ"],"occ":55}},"ق و م":{"IV":{"lemmas":["أَقَامَ"],"occ":54},"I":{"lemmas":["قَامَ"],"occ":33},"X":{"lemmas":["اسْتَقامُ"],"occ":10}},"ب ع ث":{"I":{"lemmas":["بَعَثَ"],"occ":52},"VII":{"lemmas":["ٱنۢبَعَثَ"],"occ":1}},"ح ي ي":{"IV":{"lemmas":["أَحْيَا"],"occ":51},"X":{"lemmas":["يَسْتَحْىِۦ"],"occ":9},"I":{"lemmas":["حَىَّ"],"occ":7},"II":{"lemmas":["حَيَّ"],"occ":4}},"ه ل ك":{"IV":{"lemmas":["أَهْلَكَ"],"occ":51},"I":{"lemmas":["هَلَكَ"],"occ":5}},"ف ر ي":{"VIII":{"lemmas":["ٱفْتَرَىٰ"],"occ":50}},"ز ي د":{"I":{"lemmas":["زَادَ"],"occ":49},"VIII":{"lemmas":["ازْدادُ"],"occ":8}},"ع ق ل":{"I":{"lemmas":["عَقَلُ"],"occ":49}},"ك ت ب":{"I":{"lemmas":["كَتَبَ"],"occ":49}},"ظ ن ن":{"I":{"lemmas":["ظَنَّ"],"occ":47}},"ن ب أ":{"II":{"lemmas":["نَبَّأَ"],"occ":46}},"ش ك ر":{"I":{"lemmas":["شَكَرَ"],"occ":46}},"و ذ ر":{"I":{"lemmas":["يَذَرَ"],"occ":45}},"ح ك م":{"I":{"lemmas":["حَكَمَ"],"occ":45},"IV":{"lemmas":["أُحْكِمَتْ"],"occ":2}},"ن د ي":{"III":{"lemmas":["نَادَىٰ"],"occ":44},"I":{"lemmas":["تَنادَ"],"occ":1}},"م ل ك":{"I":{"lemmas":["مَلَكَتْ"],"occ":44}},"ش ه د":{"I":{"lemmas":["شَهِدَ"],"occ":44},"IV":{"lemmas":["أَشْهَدَ"],"occ":7},"X":{"lemmas":["اسْتَشْهِدُ"],"occ":2}},"ح س ب":{"I":{"lemmas":["حَسِبَ"],"occ":44}},"ن ذ ر":{"IV":{"lemmas":["أَنذَرَ"],"occ":44},"I":{"lemmas":["نَذَرْ"],"occ":4}},"س ب ح":{"II":{"lemmas":["سَبَّحَ"],"occ":42},"I":{"lemmas":["يَسْبَحُ"],"occ":2}},"ح م ل":{"I":{"lemmas":["حَمَلَ"],"occ":41},"II":{"lemmas":["حُمِّلَ"],"occ":5},"VIII":{"lemmas":["ٱحْتَمَلَ"],"occ":3}},"ع ذ ب":{"II":{"lemmas":["عَذَّبَ"],"occ":41}},"و ك ل":{"V":{"lemmas":["تَوَكَّلْ"],"occ":40},"II":{"lemmas":["وُكِّلَ"],"occ":2}},"ت ر ك":{"I":{"lemmas":["تَرَكَ"],"occ":40}},"خ ش ي":{"I":{"lemmas":["خَشِىَ"],"occ":40}},"ب أ س":{"I":{"lemmas":["بِئْسَ"],"occ":40}},"ب ل غ":{"I":{"lemmas":["بَلَغَ"],"occ":40},"II":{"lemmas":["بَلَّغْ"],"occ":6},"IV":{"lemmas":["أَبْلَغُ"],"occ":5}},"ك ب ر":{"X":{"lemmas":["ٱسْتَكْبَرَ"],"occ":40},"I":{"lemmas":["كَبُرَ"],"occ":8},"II":{"lemmas":["كَبِّرْ"],"occ":4},"V":{"lemmas":["يَتَكَبَّرُ"],"occ":2}},"م و ت":{"I":{"lemmas":["مَّاتَ"],"occ":39},"IV":{"lemmas":["أَمَاتَ"],"occ":21}},"ب ي ن":{"II":{"lemmas":["بَيَّنُ"],"occ":35},"V":{"lemmas":["تَبَيَّنَ"],"occ":18},"IV":{"lemmas":["يُبِينُ"],"occ":1}},"س و أ":{"I":{"lemmas":["سَآءَ"],"occ":30},"IV":{"lemmas":["أَسَآءَ"],"occ":5}},"ب ص ر":{"IV":{"lemmas":["أَبْصَرَ"],"occ":29},"I":{"lemmas":["بَصُرَتْ"],"occ":3}},"ص ل ح":{"IV":{"lemmas":["أَصْلَحَ"],"occ":28},"I":{"lemmas":["صَلَحَ"],"occ":2}},"ر ح م":{"I":{"lemmas":["رَحِمَ"],"occ":28}},"ق د ر":{"I":{"lemmas":["قَدَرَ"],"occ":25},"II":{"lemmas":["قَدَّرَ"],"occ":16}},"س ل م":{"IV":{"lemmas":["أَسْلَمَ"],"occ":22},"II":{"lemmas":["سَلَّمَ"],"occ":6}},"ج م ع":{"I":{"lemmas":["جَمَعَ"],"occ":22},"IV":{"lemmas":["أَجْمَعُ"],"occ":4},"VIII":{"lemmas":["اجْتَمَعُ"],"occ":2}},"ح ق ق":{"I":{"lemmas":["حَقَّ"],"occ":20},"IV":{"lemmas":["يُحِقَّ"],"occ":4},"X":{"lemmas":["ٱسْتَحَقَّ"],"occ":2}},"ك ل م":{"II":{"lemmas":["كَلَّمَ"],"occ":20},"V":{"lemmas":["يَتَكَلَّمُ"],"occ":4}},"ن ع م":{"I":{"lemmas":["نِعْمَ"],"occ":18},"IV":{"lemmas":["أَنْعَمَ"],"occ":17},"II":{"lemmas":["نَعَّمَ"],"occ":1}},"ف ض ل":{"II":{"lemmas":["فَضَّلَ"],"occ":17}},"ق ل ب":{"VII":{"lemmas":["ٱنقَلَبَ"],"occ":17},"II":{"lemmas":["قَلَّبُ"],"occ":6},"I":{"lemmas":["تُقْلَبُ"],"occ":1},"V":{"lemmas":["تَتَقَلَّبُ"],"occ":1}},"ق ر أ":{"I":{"lemmas":["قَرَأَ"],"occ":16}},"أ خ ر":{"II":{"lemmas":["أَخَّرَ"],"occ":15},"V":{"lemmas":["تَأَخَّرَ"],"occ":3}},"ع د و":{"VIII":{"lemmas":["ٱعْتَدَىٰ"],"occ":15},"V":{"lemmas":["يَتَعَدَّ"],"occ":3},"I":{"lemmas":["يَعْدُ"],"occ":3}},"ص د ق":{"I":{"lemmas":["صَدَقَ"],"occ":15},"II":{"lemmas":["صَدَّقَ"],"occ":10},"V":{"lemmas":["تَصَدَّقَ"],"occ":6}},"ص ل و":{"II":{"lemmas":["صَلَّىٰ"],"occ":12}},"ب ن ي":{"I":{"lemmas":["بَنَىٰ"],"occ":11}},"ق ب ل":{"V":{"lemmas":["تَقَبَّلَ"],"occ":10},"I":{"lemmas":["يَقْبَلُ"],"occ":9},"IV":{"lemmas":["أَقْبَلَ"],"occ":9}},"و ل د":{"I":{"lemmas":["وَلَدَ"],"occ":9}},"س م و":{"II":{"lemmas":["سَمَّىٰ"],"occ":8}},"ش د د":{"I":{"lemmas":["شَدَدْ"],"occ":6},"VIII":{"lemmas":["اشْتَدَّتْ"],"occ":1}},"ز و ج":{"II":{"lemmas":["زُوِّجَتْ"],"occ":5}},"ج ر م":{"IV":{"lemmas":["أَجْرَمُ"],"occ":5}},"أ ن س":{"IV":{"lemmas":["ءَانَسَ"],"occ":5},"X":{"lemmas":["تَسْتَأْنِسُ"],"occ":1}},"ب ي ت":{"II":{"lemmas":["بَيَّتَ"],"occ":4}},"غ ي ر":{"II":{"lemmas":["يُغَيِّرُ"],"occ":4}},"خ ي ر":{"VIII":{"lemmas":["ٱخْتَارَ"],"occ":4},"V":{"lemmas":["يَتَخَيَّرُ"],"occ":2}},"ك ث ر":{"X":{"lemmas":["اسْتَكْثَرْ"],"occ":3},"IV":{"lemmas":["أَكْثَرُ"],"occ":2},"I":{"lemmas":["كَثُرَ"],"occ":2}},"أ ل م":{"I":{"lemmas":["يَأْلَمُ"],"occ":3}},"أ ج ل":{"II":{"lemmas":["أَجَّلَ"],"occ":2}},"ب ع د":{"I":{"lemmas":["بَعُدَتْ"],"occ":2},"III":{"lemmas":["باعِدْ"],"occ":1}},"خ ل د":{"I":{"lemmas":["يَخْلُدْ"],"occ":2},"IV":{"lemmas":["أَخْلَدَ"],"occ":2}},"د ن و":{"IV":{"lemmas":["دَنَا"],"occ":2}},"و ج ه":{"II":{"lemmas":["وَجَّهْ"],"occ":2},"V":{"lemmas":["تَوَجَّهَ"],"occ":1}},"ع ظ م":{"II":{"lemmas":["يُعَظِّمْ"],"occ":2},"IV":{"lemmas":["يُعْظِمْ"],"occ":1}},"م ث ل":{"V":{"lemmas":["تَمَثَّلَ"],"occ":1}},"د و ر":{"I":{"lemmas":["تَدُورُ"],"occ":1}},"ن ف س":{"V":{"lemmas":["تَنَفَّسَ"],"occ":1}},"ج ن ن":{"I":{"lemmas":["جَنَّ"],"occ":1}},"ص د ر":{"I":{"lemmas":["يَصْدُرُ"],"occ":1},"IV":{"lemmas":["يُصْدِرَ"],"occ":1}},"د ي ن":{"VI":{"lemmas":["تَدايَن"],"occ":1}},"ع ز ز":{"IV":{"lemmas":["تُعِزُّ"],"occ":1},"II":{"lemmas":["عَزَّزْ"],"occ":1}},"ق ل ل":{"I":{"lemmas":["قَلَّ"],"occ":1},"IV":{"lemmas":["أَقَلَّتْ"],"occ":1}},"ص ح ب":{"I":{"lemmas":["يُصْحَبُ"],"occ":1}},"ف و ق":{"IV":{"lemmas":["أَفَاقَ"],"occ":1}}};
 const posGerman = {
  "verb":"Verb","noun":"Nomen","Proper noun":"Eigenname","Noun (Ism)":"Nomen",
  "Active participle (Ism Fāʿil)":"Partizip Aktiv (Ism fāʿil)",
@@ -311,6 +408,32 @@ const posGerman = {
  "Retraction particle (Iḍrāb)":"Korrekturpartikel","Exhortation particle":"Aufforderungspartikel",
  "Location adverb":"Lokaladverb","Noun/Adjective":"Nomen/Adjektiv"
 };
+
+function showRoot(root){
+ const panel=document.getElementById("rootExplorer");
+ const data=rootVerbData[root]||{};
+ const names=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+ panel.hidden=false;
+ panel.innerHTML="";
+ const head=document.createElement("div");head.className="root-head";
+ const title=document.createElement("h3");title.textContent="Wurzel "+root+" · Verbstämme I–X";head.append(title);
+ const close=document.createElement("button");close.className="root-close";close.textContent="Schließen";close.addEventListener("click",()=>{panel.hidden=true;});head.append(close);panel.append(head);
+ const intro=document.createElement("p");intro.className="hint";intro.textContent="„Im Koran belegt“ bedeutet, dass das morphologische Korpus mindestens ein Verb dieser Stammform mit dieser Wurzel enthält. Das ist ein Beleg im Korpus, keine allgemeine Aussage über die Häufigkeit in allen Epochen oder Dialekten.";panel.append(intro);
+ const grid=document.createElement("div");grid.className="root-grid";
+ names.forEach(n=>{
+  const item=data[n];const card=document.createElement("div");card.className="root-form";
+  const label=document.createElement("span");label.className="form";label.textContent="Stamm "+n;card.append(label);
+  const status=document.createElement("span");status.className="root-status "+(item?"attested":"unattested");status.textContent=item?"Im Koran belegt":"Im Korpus nicht belegt";card.append(status);
+  if(item){
+   const ar=document.createElement("span");ar.className="ar";ar.lang="ar";ar.dir="rtl";ar.textContent=item.lemmas.join(" · ");card.append(ar);
+   const detail=document.createElement("small");detail.textContent=item.lemmas.length+" Verb-Lemma(s) · "+item.occ.toLocaleString("de-DE")+" Vorkommen";card.append(detail);
+  }else{
+   const detail=document.createElement("small");detail.textContent="In der verwendeten morphologischen Wortliste nicht als Verbform nachgewiesen.";card.append(detail);
+  }
+  grid.append(card);
+ });
+ panel.append(grid);panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderVocabulary(filter=""){
  const body=document.getElementById("vocabRows"); if(!body)return;
  const q=filter.trim().toLocaleLowerCase();
@@ -321,8 +444,11 @@ function renderVocabulary(filter=""){
   [v[0],v[1],v[2],v[3],posGerman[v[4]]||v[4],v[5].toLocaleString("de-DE"),v[6],v[7]].forEach((value,i)=>{
    const td=document.createElement("td");td.textContent=value;
    if(i===1){td.className="v-ar";td.lang="ar";td.dir="rtl"}
-   if(i===6)td.className="v-root";
-   tr.append(td);
+   if(i===6 && value!=="—"){
+     td.className="v-root";
+     const btn=document.createElement("button");btn.type="button";btn.className="root-button";btn.textContent=value;btn.title="Verbstämme dieser Wurzel anzeigen";btn.addEventListener("click",()=>showRoot(value));td.append(btn);
+   } else {if(i===6)td.className="v-root";tr.append(td);}
+   if(i===6 && value!=="—")tr.append(td);
   });
   body.append(tr);
  });
