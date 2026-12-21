@@ -420,7 +420,8 @@ function makeStemPattern(root,form){
  };
  const pattern=templates[form];
  if(!pattern)return "";
- return pattern.replace(/ف/g,radicals[0]).replace(/ع/g,radicals[1]).replace(/ل/g,radicals[2]);
+ const map={ف:radicals[0],ع:radicals[1],ل:radicals[2]};
+ return pattern.replace(/[فعل]/g,ch=>map[ch]);
 }
 function showRoot(root){
  const panel=document.getElementById("rootExplorer");
