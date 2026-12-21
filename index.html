@@ -36,7 +36,7 @@
     @media(max-width:560px){.search-row{flex-direction:column}.search-row button{width:100%}.search-panel,.result-card{padding:18px}}
   
     .vocab-panel{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-search{margin:14px 0}.vocab-search input{width:100%}.vocab-filter{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;margin:0 -1px 10px;padding:10px 1px;background:#fff;border-bottom:1px solid var(--line)}
+    .vocab-panel h2{margin:0 0 6px;font-size:1.45rem}.vocab-search{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 40px));z-index:1000;margin:0;background:#fff;padding:12px 16px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 8px 24px #1a3b2718}.vocab-search input{width:100%}.vocab-filter{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;margin:0 -1px 10px;padding:10px 1px;background:#fff;border-bottom:1px solid var(--line)}
     .vocab-filter select{min-width:190px;padding:12px;border:1px solid #cbd6cc;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}.vocab-count{color:var(--muted);font-size:.9rem;margin:8px 0}
     .load-more-wrap{text-align:center;padding:16px}.load-more-wrap button:disabled{opacity:.5;cursor:default}
     .vocab-table th{top:68px}
@@ -49,7 +49,7 @@
     .vocab-note{background:#f1f4ee;padding:12px 14px;border-radius:10px;color:var(--muted);font-size:.88rem;margin-top:14px}
 
 
-    .root-explorer{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+    .root-explorer{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;scroll-margin-top:100px}
     .root-button{border:0;background:#eaf3ec;color:#176b4a;padding:5px 10px;border-radius:8px;font:inherit;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.2rem;cursor:pointer}
     .root-button:hover{background:#d7eadc}.root-button:focus-visible{outline:3px solid #d5a84d;outline-offset:2px}
     .root-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
